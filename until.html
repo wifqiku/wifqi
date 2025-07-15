@@ -1,0 +1,17 @@
+<html>
+  <head>
+    <title>Kamera</title>
+  </head>
+  <body>
+    <video id="video" width="640" height="480" autoplay></video>
+    <script>
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          document.getElementById('video').srcObject = stream;
+        })
+        .catch(error => {
+          console.error('Error:', error);
+        });
+    </script>
+  </body>
+</html>
